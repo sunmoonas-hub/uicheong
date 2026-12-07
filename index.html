@@ -1469,7 +1469,8 @@ function home(opt){
 function renderSteps(){
   var p = per(), t = fmt(today()), n = ME.records.length, ss = p.sStart || '2026-12-07', se = p.sEnd || '2026-12-09';
   var open = t >= ss && t <= se, url = p.survey || '';
-  var s3 = open ? (url ? '<a class="btn sm s3btn" href="' + esc(url) + '" target="_blank" rel="noopener">설문 참여하기</a>' : '<small>설문 주소는 메신저로 안내돼요</small>')
+  // 설문은 기록 일수와 상관없이 누구나(미이수자도) 참여한다
+  var s3 = open ? (url ? '<a class="btn sm s3btn" href="' + esc(url) + '" target="_blank" rel="noopener">설문 참여하기</a><small>누구나 참여</small>' : '<small>설문 주소는 메신저로 안내돼요</small>')
                 : '<small>' + md(ss).replace(/\(.\)/, '') + '~' + md(se).replace(/\(.\)/, '') + '</small>';
   $('steps3').innerHTML =
     '<div class="st st1 done"><i>1</i><b>참가 신청</b><small>완료</small></div>' +
