@@ -1476,7 +1476,7 @@ function renderSteps(){
     '<div class="st st1 done"><i>1</i><b>참가 신청</b><small>완료</small></div>' +
     '<div class="st st2' + (n >= 10 ? ' done' : '') + '"><i>2</i><b>매일 기록</b><small>' + n + '/10일</small></div>' +
     '<div class="st st3' + (open ? ' now' : '') + '"><i>3</i><b>마무리 설문</b>' + s3 + '</div>';
-  $('steps3').hidden = !!(ME.user && ME.user.admin);
+  $('steps3').hidden = false; // 운영자(의청이)도 ①②③과 설문 버튼을 볼 수 있게
 }
 function loadMyPosts(){
   var c = load(feedKey('mine')); if (c && c.items) paintMyPosts(c);

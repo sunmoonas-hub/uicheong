@@ -567,9 +567,11 @@ ACTIONS.notifications = function (r) {
     var midnight = +new Date(today + 'T00:00:00+09:00');
     if (yest >= p.start && yest <= p.end && !recs.some(function (x) { return x.date === yest; }))
       items.push({ id: 'sys-' + yest, at: midnight, title: '어제 기록을 남겨 주세요', body: Number(yest.slice(5, 7)) + '월 ' + Number(yest.slice(8)) + '일 하루를 돌아보고 기록하면 새싹이 한 마디 자라요.', from: '의청이' });
-    // 마무리 설문 기간에는 기록 일수와 상관없이 모두에게 안내한다(미이수자도 참여)
-    if (p.survey && today >= p.sStart && today <= p.sEnd) items.push({ id: 'sys-survey', at: +new Date(p.sStart + 'T09:00:00+09:00'), title: '마무리 설문에 참여해 주세요', body: '기록 일수와 상관없이 누구나 참여할 수 있어요. 홈 화면 ③ ‘설문 참여하기’를 눌러 ' + Number(p.sEnd.slice(5, 7)) + '월 ' + Number(p.sEnd.slice(8)) + '일까지 참여해 주세요.', from: '의청이' });
     if (recs.length >= 10) items.push({ id: 'sys-done', at: +new Date(recs[9].date + 'T23:00:00+09:00'), title: '10일 기록 달성! 🌼', body: '완수 기준을 채웠어요. 마무리 설문(12월 7일~9일)까지 참여하면 완수예요.', from: '의청이' });
+  }
+  { // 마무리 설문 기간에는 기록 일수와 상관없이 모두에게 안내한다(미이수자도 참여)
+    var sp = period(), td = ymd(new Date());
+    if (sp.survey && td >= sp.sStart && td <= sp.sEnd) items.push({ id: 'sys-survey', at: +new Date(sp.sStart + 'T09:00:00+09:00'), title: '마무리 설문에 참여해 주세요', body: '기록 일수와 상관없이 누구나 참여할 수 있어요. 홈 화면 ③ ‘설문 참여하기’를 눌러 ' + Number(sp.sEnd.slice(5, 7)) + '월 ' + Number(sp.sEnd.slice(8)) + '일까지 참여해 주세요.', from: '의청이' });
   }
   items.sort(function (x, y) { return y.at - x.at; });
   return { ok: true, items: items.slice(0, 40) };
